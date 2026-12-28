@@ -79,14 +79,14 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-heig
 <div class="sub" id="sub"></div>
 <main id="main"><div id="map"><div id="canvas" aria-label="店家地圖"></div><button class="mapbtn" id="big">放大地圖</button></div><div id="view" tabindex="-1"></div></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
-<script src="trip.js?v=20261228c"></script>
+<script src="trip.js?v=20261228d"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const {shops,days,hotel}=TRIP,by=Object.fromEntries(shops.map(s=>[s.id,s])),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KIND={meal:'正餐',sweet:'甜點咖啡',gift:'伴手禮',more:'備選'},WD='日一二三四五六',DW={4:1,5:2,6:3};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('seoul27-'+k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem('seoul27-'+k,JSON.stringify(v))}catch(e){}};
-const img=(s,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(s.img)+'?width='+w;
+const img=(s,w)=>s.file?s.file:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(s.img)+'?width='+w;
 let people=get('people',TRIP.people),wants=get('wants',{}),view='day',day=1,fk='all',incoming=null;
 const W=id=>(wants[id]||[]).filter(p=>people.includes(p)),pickedAny=id=>W(id).length>0;
 /* 分享連結：?n=名字&w=店.位元 */
@@ -108,7 +108,7 @@ function status(s){if(!s.h)return['時間待確認','x'];const{d,m}=kst(),t=x=>{
   for(const r of s.h.split(',')){let[a,b]=r.split('-').map(t);if(b<=a){if(m<b&&!s.off.includes((d+6)%7))return['現在營業中','o'];b+=1440}if(m>=a&&m<b&&!s.off.includes(d))return['現在營業中','o']}return[s.off.includes(d)?'今天公休':'現在休息','x']}
 const hrs=s=>s.h?(s.h==='00:00-24:00'?'24 小時':s.h.replace(/,/g,'、').replace(/-/g,'–'))+(s.off.length?'，週'+s.off.map(x=>WD[x]).join('、')+'休':''):'待確認';
 const rate=s=>s.g?`<span class="rt">${s.rate?'Kakao '+esc(s.rate):'Kakao 沒有評分'}</span>`:'';
-const pic=(s,w)=>s.img?`<img class="ph" loading="lazy" src="${esc(img(s,w))}" alt="${esc(s.eat)}示意圖" data-n="${esc(s.eat)}">`:`<span class="np">${esc(s.eat.split('、')[0])}</span>`;
+const pic=(s,w)=>s.img||s.file?`<img class="ph" loading="lazy" src="${esc(img(s,w))}" alt="${esc(s.eat)}示意圖" data-n="${esc(s.eat)}">`:`<span class="np">${esc(s.eat.split('、')[0])}</span>`;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)};
 document.addEventListener('error',e=>{const t=e.target;if(t.classList&&t.classList.contains('ph')){const n=document.createElement('span');n.className='np';n.textContent=t.dataset.n.split('、')[0];t.replaceWith(n)}else if(t.tagName==='IMG'){(t.closest('figure')||t).remove()}},true);
 
@@ -119,7 +119,7 @@ function initMap(){if(map||!window.maplibregl)return;try{
   map.touchZoomRotate.disableRotation();map.on('zoom',()=>$('#map').classList.toggle('zoomed',map.getZoom()>=14.4));map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
   fetch('https://tiles.openfreemap.org/styles/positron').then(r=>{if(!r.ok)throw 0;return r.json()}).then(st=>{st.layers.forEach(l=>{if(l.id==='background')l.paint={'background-color':'#F7F1E7'};if(l.id==='water')l.paint={...l.paint,'fill-color':'#CFDDE2'}});map.setStyle(st)}).catch(()=>toast('地圖底圖載入不了，店家位置仍可點選'));
 }catch(e){map=null}}
-const CH={sambuja:'骨',chalet:'排',haban:'腳',jadam:'炸',jongno:'捲',noodle:'麵',sundae:'湯',efes:'土',hansik:'韓',hakoya:'拉',kisoya:'豬',lon:'中',nobrand:'堡',snack:'串',bubo:'啤',pit:'烤',gold:'排',castle:'頂',mona:'包',yudali:'柿',coffeebay:'咖',mstable:'咖',yeongae:'書',mcastle:'咖',wine:'酒',jennes:'酒',hanwoo:'牛',hwangtae:'魚',deokjang:'魚',memil:'蕎',dangol:'韓',geumcheon:'骨',number9:'牛',duck:'鴨',kalguksu:'麵',jintae:'中',napjak:'辣',darak:'糕',sumi:'包',potato:'薯',yukjeon:'湯',cheonil:'蔘',jinok:'雞',jokbal:'腳',myeon:'麵',chizn:'糕',deung:'鴨',baek:'牛',kkwa:'花',abebe:'圈',paau:'圈',onion:'包',brick:'磚',newmix:'咖',deepin:'義',gamja:'骨',gwon:'腳',anmok:'豬',tenne:'莓',acqua:'莓',thousand:'派',beton:'鹽',wall:'費',jayeon:'鹽',russian:'蜜',bongsun:'蟹',hwahae:'蟹',gobang:'韓',bokhodu:'桃',camel:'咖',layered:'糕',artist:'鹽',hanjs:'福',brick2:'磚',geum:'豬',ouvert:'吐',balance:'莓'};
+const CH={sambuja:'骨',chalet:'排',haban:'腳',jadam:'炸',jongno:'捲',noodle:'麵',sundae:'湯',efes:'土',hansik:'韓',hakoya:'拉',kisoya:'豬',lon:'中',nobrand:'堡',snack:'串',bubo:'啤',pit:'烤',gold:'排',castle:'頂',mona:'包',yudali:'柿',coffeebay:'咖',mstable:'咖',yeongae:'書',mcastle:'咖',wine:'酒',jennes:'酒',hanwoo:'牛',hwangtae:'魚',deokjang:'魚',memil:'蕎',dangol:'韓',geumcheon:'骨',number9:'牛',duck:'鴨',kalguksu:'麵',jintae:'中',napjak:'辣',darak:'糕',sumi:'包',potato:'薯',yukjeon:'湯',cheonil:'蔘',jinok:'雞',jokbal:'腳',myeon:'麵',chizn:'糕',deung:'鴨',baek:'牛',kkwa:'花',abebe:'圈',paau:'圈',onion:'包',brick:'磚',newmix:'咖',newmixmd:'咖',deepin:'義',gamja:'骨',gwon:'腳',anmok:'豬',tenne:'莓',acqua:'莓',thousand:'派',beton:'鹽',wall:'費',jayeon:'鹽',russian:'蜜',bongsun:'蟹',hwahae:'蟹',gobang:'韓',bokhodu:'桃',camel:'咖',layered:'糕',artist:'鹽',hanjs:'福',brick2:'磚',geum:'豬',ouvert:'吐',balance:'莓'};
 function pins(list){if(!map)return;marks.forEach(m=>m.remove());marks=[];const add=(la,ln,cls,label,c,fn,g)=>{const el=document.createElement('button');el.className='pin '+cls;el.style.setProperty('--c',c);el.innerHTML='<b>'+g+'</b><em>'+esc(label)+'</em>';el.setAttribute('aria-label',label);el.onclick=e=>{e.stopPropagation();fn()};marks.push(new maplibregl.Marker({element:el,anchor:'center'}).setLngLat([ln,la]).addTo(map))};
   const city=list.some(s=>!s.g)||!list.length;list=list.filter(s=>s.lat);if(city)add(hotel.lat,hotel.lng,'hotel','飯店','#5C4033',()=>open('https://map.kakao.com/place/25613021','_blank','noopener'),'宿');
   const seen={};list.forEach(s=>{const k=s.addr.split(' ').slice(0,2).join();seen[k]=(seen[k]||0)+1;const o=s.g?0:(seen[k]-1)*.0005;add(s.lat-o,s.lng,pickedAny(s.id)?'on':'',s.zh.replace('※','').replace(/ (明洞|汝矣島|玉水|安國|藥水|首爾)店$/,''),`var(--${s.k})`,()=>detail(s.id),CH[s.id])});
@@ -140,7 +140,7 @@ const foodList=()=>shops.filter(s=>fk==='all'||s.k===fk||(fk==='open'&&status(s)
 function renderFood(){const L=foodList(),g={};L.forEach(s=>(g[s.area]??=[]).push(s));$('#view').innerHTML=`<div class="in"><p class="cnt">${L.length} 家</p>${L.length?Object.entries(g).map(([a,l])=>`<h2 class="grp">${a}</h2>${l.map(s=>{const[t,c]=status(s),dd=daysOf(s.id).map(n=>days[n-1].date);return`<button class="row" data-open="${s.id}" style="--c:var(--${s.k})">${pic(s,250)}<span><b>${esc(s.zh)}</b><i>${esc(s.eat)}</i>${rate(s)}<span>${dd.length?'排在 '+dd.join('、'):'備選，沒有排進行程'}</span><span class="st ${c}">${t}</span>${W(s.id).length?`<span class="st o">${esc(W(s.id).join('、'))} 想吃</span>`:''}</span></button>`}).join('')}`).join(''):`<p style="padding:24px 0">${fk==='mine'||fk.startsWith('p:')?'還沒有選。到店家卡片勾「誰想吃」，就會出現在這裡。':'現在沒有符合的店。'}</p>`}</div>`}
 
 /* 店家詳細 */
-function detail(id){const s=by[id],[t,c]=status(s),n=s.ko;$('#dlg').innerHTML=`<button class="dx" data-close aria-label="關閉">✕</button><div class="db" style="--c:var(--${s.k})">${s.img?`<img src="${esc(img(s,900))}" alt="${esc(s.eat)}示意圖"><p class="cap">${esc(s.cap)}，攝影：${esc(s.by)}（${s.lic}）</p>`:''}
+function detail(id){const s=by[id],[t,c]=status(s),n=s.ko;$('#dlg').innerHTML=`<button class="dx" data-close aria-label="關閉">✕</button><div class="db" style="--c:var(--${s.k})">${s.img||s.file?`<img src="${esc(img(s,900))}" alt="${esc(s.eat)}示意圖"><p class="cap">${esc(s.cap)}${s.by?`，攝影：${esc(s.by)}（${s.lic}）`:''}</p>`:''}
 <h2 id="dt">${esc(s.zh)}</h2><p class="ko" lang="ko">${esc(s.ko)}</p><p class="why">${esc(s.why)}</p>
 ${rate(s)}<dl><dt>必吃</dt><dd><b>${esc(s.eat)}</b></dd><dt>留意</dt><dd>${esc(s.know)}</dd><dt>時間</dt><dd>${hrs(s)}<br><span class="st ${c}">${t}</span>${s.src?`<br>${esc(s.src)}`:''}</dd><dt>地址</dt><dd lang="ko">${esc(s.addr)}</dd></dl>
 <div class="acts"><a class="p" target="_blank" rel="noopener" href="${s.lat?`https://map.kakao.com/link/to/${encodeURIComponent(n.replace(/,/g,' '))},${s.lat},${s.lng}`:'https://map.kakao.com/link/search/'+encodeURIComponent('모나용평 '+n)}">Kakao 導航</a><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent(n)}">NAVER 地圖</a>
