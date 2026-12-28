@@ -4,6 +4,7 @@
 
 | 旅行 | 日期 | 網址 |
 |---|---|---|
+| 首爾龍平六日 | 2027/1/29–2/3 | https://foodieyu.github.io/travel-guides/seoul-2027/ |
 | 輕遊福熊・九州五日 | 2026/11/10–11/14 | https://foodieyu.github.io/travel-guides/kyushu-2026/ |
 | 香港三日食地圖 | 2026 | https://foodieyu.github.io/travel-guides/hongkong-2026/ |
 
