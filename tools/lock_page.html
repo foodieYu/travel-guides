@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDFBF7">
+<meta name="robots" content="noindex,nofollow">
+<title>請輸入密碼</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#FDFBF7;color:#3B2A20;font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+form{width:100%;max-width:340px}h1{margin:0 0 18px;font-size:22px;color:#5C4033}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,button{width:100%;min-height:50px;border-radius:14px;font:inherit}
+input{border:1px solid #B08E6B;background:#fff;padding:0 14px;color:inherit}
+button{margin-top:14px;border:0;background:#5C4033;color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #C8823C;outline-offset:2px}
+p{min-height:26px;margin:10px 0 0;color:#A33B24}
+</style>
+</head>
+<body>
+<form id="f"><h1>這一頁有上鎖</h1><label for="p">密碼</label><input id="p" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button>打開</button><p id="m" role="alert"></p></form>
+<script>
+const D=/*DATA*/null,KEY='yu-catalog-key',$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
+async function show(raw){const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);const t=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:u(D.iv)},k,u(D.data)));document.open();document.write(t);document.close()}
+(async()=>{let s;try{s=localStorage.getItem(KEY)}catch(e){}if(s)try{await show(u(s))}catch(e){try{localStorage.removeItem(KEY)}catch(e){}}})();
+$('f').onsubmit=async e=>{e.preventDefault();const b=document.querySelector('button');b.disabled=true;$('m').textContent='';let raw;
+try{const p=$('p').value.toLowerCase().replace(/[^a-z0-9]/g,''),m=await S.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);const k=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.salt),iterations:D.n},m,{name:'AES-GCM',length:256},false,['decrypt']);raw=new Uint8Array(await S.decrypt({name:'AES-GCM',iv:u(D.wiv)},k,u(D.wrap)))}catch(e){$('m').textContent='密碼不對，再試一次。';b.disabled=false;return}
+try{localStorage.setItem(KEY,btoa(String.fromCharCode(...raw)))}catch(e){}show(raw)};
+</script>
+</body>
+</html>

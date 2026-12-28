@@ -1,7 +1,7 @@
 # travel-guides：給 Claude 的工作說明
 
 這個 repo 是 Yu 的旅行網站合集，用 GitHub Pages 發布：
-- 目錄頁：https://foodieyu.github.io/travel-guides/
+- 目錄頁：https://foodieyu.github.io/travel-guides/ （要密碼，只給 Yu 自己看；各旅程網站不鎖）
 - 部署：GitHub Pages，`main` 分支、根目錄（`/`）。推上去後約 1–2 分鐘生效。`.nojekyll` 要保留。
 
 Yu 每趟旅行通常會做兩樣東西：
@@ -28,7 +28,7 @@ Yu 每趟旅行通常會做兩樣東西：
 
 ### 新增一趟旅行
 1. 建立資料夾 `<地點>-<年份>/`（英文小寫、用連字號，例如 `tokyo-2027/`），主頁是 `index.html`。
-2. 在根目錄 `index.html` 加一張卡片，徽章格式統一為「年份＋月份」（例：`2026` / `11月`）。
+2. 根目錄 `index.html` 是加密後的檔案，不要直接改。原始檔和金鑰在 Claude 專案文件「旅行目錄頁 原始檔」；取出後加一張卡片，再跑 `python3 tools/lock_index.py 原始檔.html 金鑰檔.json`（密碼不變），並更新專案文件。原始檔、金鑰、密碼都不要放進 repo。徽章格式統一為「年份＋月份」（例：`2026` / `11月`）。
 3. 在 `README.md` 的表格加一列。
 4. 已經分享出去的網址不要改（資料夾不要改名）。
 

@@ -3,44 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#5C4033">
-<title>Yu 的旅行手冊</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<meta name="theme-color" content="#FDFBF7">
+<meta name="robots" content="noindex,nofollow">
+<title>請輸入密碼</title>
 <style>
-:root{--milk:#B08E6B;--cream:#FDFBF7;--coffee:#5C4033;--caramel:#C8823C;--foam:#F3EADF;color-scheme:light}
 *{box-sizing:border-box}
-html{background:var(--coffee)}
-body{margin:0;background:var(--cream);color:#3B2A20;font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;min-height:100vh}
-header{background:var(--coffee);color:var(--cream);padding:calc(28px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 26px max(20px,env(safe-area-inset-left,0px))}
-header h1{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;margin:0;font-size:24px;letter-spacing:.04em}
-header p{margin:4px 0 0;opacity:.75;font-size:13px}
-main{max-width:560px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
-a.trip{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 20px rgba(92,64,51,.1)}
-.d{flex:none;width:62px;height:62px;border-radius:18px;background:var(--milk);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Zen Maru Gothic",sans-serif;line-height:1.1}
-.d small{font-size:11px;opacity:.85}.d b{font-size:20px}
-h2{margin:0;font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:17px;color:var(--coffee)}
-.m{font-size:12.5px;color:#7A6555}
-.go{margin-left:auto;color:var(--caramel);font-weight:700}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#FDFBF7;color:#3B2A20;font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+form{width:100%;max-width:340px}h1{margin:0 0 18px;font-size:22px;color:#5C4033}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,button{width:100%;min-height:50px;border-radius:14px;font:inherit}
+input{border:1px solid #B08E6B;background:#fff;padding:0 14px;color:inherit}
+button{margin-top:14px;border:0;background:#5C4033;color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #C8823C;outline-offset:2px}
+p{min-height:26px;margin:10px 0 0;color:#A33B24}
 </style>
 </head>
 <body>
-<header><h1>Yu 的旅行手冊</h1><p>每一趟旅行，一本口袋手冊</p></header>
-<main>
-  <a class="trip" href="seoul-2027/">
-    <div class="d"><small>2027</small><b>1月</b></div>
-    <div><h2>首爾龍平六日</h2><div class="m">1/29–2/3｜龍平滑雪・廣藏市場・明洞・聖水・汝矣島</div></div>
-    <span class="go">›</span>
-  </a>
-  <a class="trip" href="kyushu-2026/">
-    <div class="d"><small>2026</small><b>11月</b></div>
-    <div><h2>輕遊福熊・九州五日</h2><div class="m">11/10–11/14｜熊本・高千穗・湯布院・福岡・柳川</div></div>
-    <span class="go">›</span>
-  </a>
-  <a class="trip" href="hongkong-2026/">
-    <div class="d"><small>2026</small><b>10月</b></div>
-    <div><h2>香港三日食地圖</h2><div class="m">美食地圖｜資料同步 Google 試算表</div></div>
-    <span class="go">›</span>
-  </a>
-</main>
+<form id="f"><h1>這一頁有上鎖</h1><label for="p">密碼</label><input id="p" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button>打開</button><p id="m" role="alert"></p></form>
+<script>
+const D={"n": 600000, "salt": "MKFtTGzqUxR0NY8IsID25A==", "wiv": "WIGcV/FEci8OnbNc", "wrap": "HhPy9q1Kv53xtwKiJChFC5c9LXvdZEhLJNWtJpRqm/LRXo+S2jb8xBWk8sTHqXWT", "iv": "x3pQVzbX6WV4IygO", "data": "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"},KEY='yu-catalog-key',$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
+async function show(raw){const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);const t=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:u(D.iv)},k,u(D.data)));document.open();document.write(t);document.close()}
+(async()=>{let s;try{s=localStorage.getItem(KEY)}catch(e){}if(s)try{await show(u(s))}catch(e){try{localStorage.removeItem(KEY)}catch(e){}}})();
+$('f').onsubmit=async e=>{e.preventDefault();const b=document.querySelector('button');b.disabled=true;$('m').textContent='';let raw;
+try{const p=$('p').value.toLowerCase().replace(/[^a-z0-9]/g,''),m=await S.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);const k=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.salt),iterations:D.n},m,{name:'AES-GCM',length:256},false,['decrypt']);raw=new Uint8Array(await S.decrypt({name:'AES-GCM',iv:u(D.wiv)},k,u(D.wrap)))}catch(e){$('m').textContent='密碼不對，再試一次。';b.disabled=false;return}
+try{localStorage.setItem(KEY,btoa(String.fromCharCode(...raw)))}catch(e){}show(raw)};
+</script>
 </body>
 </html>
