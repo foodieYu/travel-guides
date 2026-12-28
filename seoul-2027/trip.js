@@ -28,7 +28,9 @@ window.TRIP={
    "img": "Korean pancakes and pan-fried foods at Gwangjang Market.jpg",
    "by": "Pfc. Bo Park",
    "lic": "Public domain",
-   "cap": "廣藏市場的韓式煎餅（示意圖）"
+   "cap": "廣藏市場的韓式煎餅（示意圖）",
+   "post": "https://www.threads.com/@mandy__0904/post/Dgb2EV_EqS-",
+   "pn": "弘大店，不是廣藏市場店"
   },
   {
    "id": "cheonil",
@@ -136,7 +138,9 @@ window.TRIP={
    "img": "Hanu-sutbul-gui 4.jpg",
    "by": "lazy fri13th",
    "lic": "CC BY 2.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "料理示意圖（非店家實拍）",
+   "post": "https://www.instagram.com/reel/DeY2OOqMIDw",
+   "pn": ""
   },
   {
    "id": "myeon",
@@ -145,7 +149,7 @@ window.TRIP={
    "ko": "면서울",
    "eat": "紫蘇油手工麵",
    "why": "米其林一星主廚金度允開的麵館，用紫蘇油、好麵粉和在地蔬菜，把一碗麵做得很講究。每人 ₩10,000–30,000，很親民。",
-   "know": "要訂位，現場只能到店候位。是麵食，這天中午就少吃點飯。推薦重點來自店家介紹，還沒找到夠具體的台灣心得。",
+   "know": "要訂位，現場只能到店候位。有網友寫 20:30 就打烊，和地圖不同，訂位時看清楚。是麵食，這天中午就少吃點飯。推薦重點來自店家介紹，還沒找到夠具體的台灣心得。",
    "h": "11:00-15:00,17:00-22:00",
    "off": [
     0
@@ -157,6 +161,8 @@ window.TRIP={
    "lat": 37.524067,
    "lng": 127.039042,
    "kid": "2114917980",
+   "post": "https://www.threads.com/@honeybadger_seoul/post/DTDMOx3iQaR",
+   "pn": "",
    "img": "Deulkkae makguksu 20220501 001.jpg",
    "by": "Mobius6",
    "lic": "CC BY-SA 4.0",
@@ -182,7 +188,9 @@ window.TRIP={
    "img": "Pastry-dough kkwabaegi.jpg",
    "by": "복많이",
    "lic": "CC BY-SA 2.0 KR",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "料理示意圖（非店家實拍）",
+   "post": "https://www.threads.com/@wowforfood/post/DHF3cBUhrAC",
+   "pn": ""
   },
   {
    "id": "abebe",
@@ -244,7 +252,9 @@ window.TRIP={
    "img": "Pandoro cut 01.jpg",
    "by": "Armin Kübelbeck",
    "lic": "CC BY-SA 3.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "料理示意圖（非店家實拍）",
+   "post": "https://www.threads.com/@seoulholic825/post/DdylqESE-xD",
+   "pn": ""
   },
   {
    "id": "brick",
@@ -266,7 +276,9 @@ window.TRIP={
    "img": "Two rectangular financiers.jpg",
    "by": "Kikaineko",
    "lic": "CC BY-SA 3.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "料理示意圖（非店家實拍）",
+   "post": "https://www.threads.com/@abi551228/post/DC75tzGBqD9",
+   "pn": ""
   },
   {
    "id": "newmix",
@@ -285,6 +297,8 @@ window.TRIP={
    "lat": 37.543978,
    "lng": 127.051269,
    "kid": "332674718",
+   "post": "https://www.threads.com/@x.yunny.x/post/DO3qVL7D6lJ",
+   "pn": "",
    "img": "Matcha tea latte with rosetta latte art.jpg",
    "by": "Irvan Ary Maulana",
    "lic": "CC BY-SA 4.0",
@@ -326,7 +340,9 @@ window.TRIP={
    "ig": "",
    "lat": 37.542691,
    "lng": 127.012664,
-   "kid": "188922946"
+   "kid": "188922946",
+   "post": "https://www.threads.com/@juoslife/post/DDmZ3I-h_4P",
+   "pn": ""
   },
   {
    "id": "gamja",
@@ -498,7 +514,9 @@ window.TRIP={
    "img": "Financier (cake).jpg",
    "by": "Guillaume Capron",
    "lic": "CC BY-SA 2.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "料理示意圖（非店家實拍）",
+   "post": "https://www.threads.com/@wallstreat_financier/post/DDROVhVPHub",
+   "pn": "店家在現代百貨的快閃活動"
   },
   {
    "id": "jayeon",
@@ -633,7 +651,9 @@ window.TRIP={
    "img": "Hodugwaja.jpg",
    "by": "parkyang1021",
    "lic": "CC BY 2.0 KR",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "料理示意圖（非店家實拍）",
+   "post": "https://www.threads.com/@uuueating/post/DdCSkLUkkVZ",
+   "pn": ""
   },
   {
    "id": "camel",
@@ -673,7 +693,9 @@ window.TRIP={
    "img": "Blueberry cheesecake from Pepper Stone Bakery.jpg",
    "by": "Peachyeung316",
    "lic": "CC BY-SA 4.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "料理示意圖（非店家實拍）",
+   "post": "https://www.threads.com/@jin_jin_life_/post/DWuveHIgSrF",
+   "pn": "延南店，不是現代百貨店"
   },
   {
    "id": "artist",
@@ -691,7 +713,9 @@ window.TRIP={
    "ig": "",
    "lat": 37.525191,
    "lng": 126.929114,
-   "kid": "1934470150"
+   "kid": "1934470150",
+   "post": "https://www.threads.com/@bread_send/post/DDRjxxgBE4A",
+   "pn": "安國店，不是汝矣島店"
   },
   {
    "id": "hanjs",
@@ -713,7 +737,9 @@ window.TRIP={
    "img": "Strawberry Daifuku 03.jpg",
    "by": "Douglas Perkins",
    "lic": "CC0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "料理示意圖（非店家實拍）",
+   "post": "https://www.threads.com/@m_ming1128/post/DgnfDC-oCyv",
+   "pn": "分店不一定是現代百貨店"
   },
   {
    "id": "brick2",
@@ -768,7 +794,7 @@ window.TRIP={
    "addr": "압구정로42길 49 1층",
    "area": "狎鷗亭",
    "src": "",
-   "ig": "reel/DdgF1ToJGF7/",
+   "ig": "",
    "lat": 37.525644,
    "lng": 127.03454,
    "kid": "1938726353",
