@@ -87,11 +87,15 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const KIND={see:'逛逛',meal:'正餐',sweet:'甜點咖啡',gift:'伴手禮',more:'備選'},WD='日一二三四五六',DW={4:1,5:2,6:3};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('seoul27-'+k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem('seoul27-'+k,JSON.stringify(v))}catch(e){}};
 const img=(s,w)=>s.file?s.file:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(s.img)+'?width='+w;
-let people=get('people',TRIP.people),wants=get('wants',{}),view='day',day=1,fk='all',incoming=null;
+let people=[...get('people',TRIP.people)],wants=get('wants',{}),view='day',day=1,fk='all',incoming=null;
 const W=id=>(wants[id]||[]).filter(p=>people.includes(p)),pickedAny=id=>W(id).length>0;
 /* 分享連結：?n=名字&w=店.位元 */
-{const q=new URLSearchParams(location.search),n=q.get('n'),w=q.get('w');if(n&&w){const N=n.split('_').map(x=>x.slice(0,8)).slice(0,8);incoming={N,w:{}};w.split('-').forEach(x=>{const[i,m]=x.split('.');if(by[i])incoming.w[i]=N.filter((_,k)=>parseInt(m,36)>>k&1)})}}
+{const q=new URLSearchParams(location.search),n=q.get('n'),w=q.get('w');const N=n?n.split('_').map(x=>x.replace(/[\s、,，_-]/g,'').slice(0,8)).filter(Boolean).slice(0,8):[];if(N.length&&!w&&new Set(N).size===N.length&&people.join()===TRIP.people.join()){people=N;put('people',N)}if(N.length&&w){incoming={N,w:{}};w.split('-').forEach(x=>{const[i,m]=x.split('.');if(by[i])incoming.w[i]=N.filter((_,k)=>parseInt(m,36)>>k&1)})}}
 $('#shared').hidden=!incoming;
+/* 名字也放進網址：加書籤、無痕或換瀏覽器時不會不見 */
+function nameURL(){if(SID||incoming)return;const c=people.join()!==TRIP.people.join();history.replaceState(null,'',location.pathname+(c?'?n='+encodeURIComponent(people.join('_')):'')+location.hash)}
+function rename(i,v){const o=people[i];if(v===o)return true;if(!v||people.includes(v))return false;people[i]=v;for(const k in wants)wants[k]=wants[k].map(x=>x===o?v:x);put('people',people);put('wants',wants);nameURL();return true}
+const cleanName=v=>v.replace(/[\s、,，_-]/g,'').slice(0,8);
 /* 同步：和香港版共用同一個 Google 試算表後台。TRIP.sheet 填旅程的試算表 ID 就會啟用 */
 const API='https://script.google.com/macros/s/AKfycbx_iARq0eE6Pd2B7O78Df3pjRqkygORn623cFDKe5CQnGULJeM6I1KALTctvKPSEutNjw/exec',SID=TRIP.sheet||'',rows={};let busy=Promise.resolve(),pending=0;
 const split=v=>String(v||'').split(/[、,，\s]+/).filter(Boolean);
@@ -159,7 +163,7 @@ function renderInfo(){const ck=get('chk',{});$('#view').innerHTML=`<div class="i
 <section class="box"><h2>入境</h2><ul><li>台灣護照免簽 90 天，K-ETA 免申請到 2027/12/31。</li><li>抵達前 3 天內可線上填<a target="_blank" rel="noopener" href="https://www.e-arrivalcard.go.kr">電子入境卡</a>，免費。</li><li>肉乾、肉鬆、含豬肉的泡麵都不能帶，第一次罰 500 萬韓元。</li></ul></section>
 <section class="box"><h2>緊急電話</h2><ul><li>報警 <a href="tel:112">112</a>，救護與火警 <a href="tel:119">119</a></li><li>外交部旅外急難救助：0800-085-095</li></ul></section>
 <section class="box"><h2>行李清單</h2>${Object.entries(CHECK).map(([k,l])=>`<h3 style="margin-top:12px">${k}</h3><ul class="chk">${l.map(x=>`<li><label><input type="checkbox" data-c="${esc(x)}"${ck[x]?' checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ul>`).join('')}</section>
-${SID?'':`<section class="box"><h2>同行的人</h2><p class="cnt">名字會出現在「誰想吃」。</p><div class="names" style="border:0">${people.map((p,i)=>`<label>第 ${i+1} 位<input maxlength="8" data-name="${i}" value="${esc(p)}"></label>`).join('')}</div></section>`}
+${SID?'':`<section class="box"><h2>同行的人</h2><p class="cnt">打完就會自動存，名字會出現在「誰想吃」。改好後按右上角「分享給朋友」，朋友打開就會看到同樣的名字。</p><div class="names" style="border:0">${people.map((p,i)=>`<label>第 ${i+1} 位<input maxlength="8" data-name="${i}" value="${esc(p)}"></label>`).join('')}</div></section>`}
 <section class="box"><h2>關於這些資料</h2><p>店家時間、地址來自 Kakao 地圖，2026/12/28 查詢；評語整理自台灣網友的 Dcard、Threads 與部落格。仁川機場的接駁車與寄行李資訊來自旅遊網站，當天以現場為準。龍平的餐廳時間與價格以度假村官網為主，台灣心得很少，改附 Kakao 評分。鎮上的店週日是否公休沒有查到，去之前先確認。農曆年前可能臨時休假，出發前一週再確認。照片來自 Wikimedia Commons，料理照都是示意圖。地圖：OpenFreeMap、OpenStreetMap。</p></section></div>`}
 
 /* 切換 */
@@ -174,14 +178,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.ta
   if(d.v)go(d.v==='day'?'day-'+day:d.v);else if(d.day)go('day-'+d.day);else if(d.f){fk=d.f;render()}else if(d.open)detail(d.open);else if('close'in d)$('#dlg').close();else if(d.copy)copy(d.copy,'已複製韓文店名和地址');
   else if(d.who){toggle(d.who,d.p);const D=$('#dlg'),y=D.scrollTop;render(true);if(D.open){detail(d.who);D.scrollTop=y}}});
 document.addEventListener('change',e=>{if(e.target.dataset.c){const k=get('chk',{});k[e.target.dataset.c]=e.target.checked;put('chk',k)}
-  const i=e.target.dataset.name;if(i!==undefined){const v=e.target.value.replace(/[\s、,，_-]/g,'').slice(0,8),o=people[i];if(!v||(v!==o&&people.includes(v))){e.target.value=o;return toast('名字不能空白或重複')}people[i]=v;for(const k in wants)wants[k]=wants[k].map(x=>x===o?v:x);put('people',people);put('wants',wants);toast('已改名字')}});
+  const i=e.target.dataset.name;if(i!==undefined){const v=cleanName(e.target.value);if(!rename(+i,v)){e.target.value=people[i];return toast('名字不能空白或重複')}e.target.value=people[i];toast('已存好名字')}});
+const typed=e=>{const i=e.target.dataset&&e.target.dataset.name;if(i!==undefined&&!e.isComposing)rename(+i,cleanName(e.target.value))};document.addEventListener('input',typed);document.addEventListener('compositionend',typed);
 $('#big').onclick=()=>{const b=document.body.classList.toggle('big');$('#big').textContent=b?'縮小地圖':'放大地圖';setTimeout(()=>map&&map.resize(),280)};
 $('#keep').onclick=()=>{const add=incoming.N.filter(p=>!people.includes(p));if(!SID&&add.length){const def=people.filter(p=>TRIP.people.includes(p)&&!Object.values(wants).some(l=>l.includes(p)));add.forEach(p=>{const k=people.indexOf(def.shift());k>=0?people[k]=p:people.push(p)});put('people',people)}
-  for(const i in incoming.w){const n=people.filter(p=>W(i).includes(p)||incoming.w[i].includes(p));if(n.length!==W(i).length){wants[i]=n;push(i)}}put('wants',wants);incoming=null;$('#shared').hidden=true;history.replaceState(null,'',location.pathname+location.hash);render(true);toast('已加進大家的勾選')};
-$('#share').onclick=()=>{const L=shops.filter(s=>pickedAny(s.id));if(!L.length)return toast('先在店家卡片勾誰想吃');const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://foodieyu.github.io/travel-guides/seoul-2027/';
-  const T=L.map(s=>s.zh.replace('※','')+'：'+W(s.id).join('、')).join('\n'),u=SID?base:base+'?n='+encodeURIComponent(people.join('_'))+'&w='+L.map(s=>s.id+'.'+people.reduce((a,p,k)=>a|(W(s.id).includes(p)?1<<k:0),0).toString(36)).join('-');if(navigator.share)navigator.share({title:'首爾龍平六日',text:T,url:u}).catch(()=>{});else copy(T+'\n'+u,'已複製，可以貼給朋友')};
+  for(const i in incoming.w){const n=people.filter(p=>W(i).includes(p)||incoming.w[i].includes(p));if(n.length!==W(i).length){wants[i]=n;push(i)}}put('wants',wants);incoming=null;$('#shared').hidden=true;history.replaceState(null,'',location.pathname+location.hash);nameURL();render(true);toast('已加進大家的勾選')};
+$('#share').onclick=()=>{const L=shops.filter(s=>pickedAny(s.id));const named=people.join()!==TRIP.people.join();if(!L.length&&!named)return toast('先在店家卡片勾誰想吃');const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://foodieyu.github.io/travel-guides/seoul-2027/';
+  const T=L.map(s=>s.zh.replace('※','')+'：'+W(s.id).join('、')).join('\n'),u=SID?base:base+'?n='+encodeURIComponent(people.join('_'))+(L.length?'&w=':'')+L.map(s=>s.id+'.'+people.reduce((a,p,k)=>a|(W(s.id).includes(p)?1<<k:0),0).toString(36)).join('-');if(navigator.share)navigator.share({title:'首爾龍平六日',text:T,url:u}).catch(()=>{});else copy(T+'\n'+u,'已複製，可以貼給朋友')};
 addEventListener('focus',pull);setInterval(()=>document.hidden||pull(),60000);
-route();pull();
+nameURL();route();pull();
 </script>
 </body>
 </html>
