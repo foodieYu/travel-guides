@@ -92,7 +92,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-heig
 <div class="sub" id="sub"></div>
 <main id="main"><div id="map"><div id="canvas" aria-label="店家地圖"></div><button class="mapbtn" id="big">放大地圖</button></div><div id="view" tabindex="-1"></div></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
-<script src="trip.js?v=20261229a"></script>
+<script src="trip.js?v=20261229b"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const {shops,days,hotel}=TRIP,by=Object.fromEntries(shops.map(s=>[s.id,s])),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -101,9 +101,12 @@ const KIND={see:'逛逛',meal:'正餐',sweet:'甜點咖啡',gift:'伴手禮',mor
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('seoul27-'+k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem('seoul27-'+k,JSON.stringify(v))}catch(e){}};
 const img=(s,w)=>s.file?s.file:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(s.img)+'?width='+w;
 let people=[...get('people',TRIP.people)],wants=get('wants',{}),view='day',day=1,fk='all',incoming=null;
+/* 舊的預設名字換成現在的，勾選一起搬；自己改過的名字不動 */
+const OLD=['瑜','老公','友1','友2'],upN=l=>l.map((p,i)=>p===OLD[i]&&TRIP.people[i]&&!l.includes(TRIP.people[i])?TRIP.people[i]:p);
+{const N=upN(people);if(N.join()!==people.join()){const m=Object.fromEntries(people.map((p,i)=>[p,N[i]]));for(const k in wants)wants[k]=wants[k].map(x=>m[x]||x);people=N;put('people',people);put('wants',wants)}}
 const W=id=>(wants[id]||[]).filter(p=>people.includes(p)),pickedAny=id=>W(id).length>0;
 /* 分享連結：?n=名字&w=店.位元 */
-{const q=new URLSearchParams(location.search),n=q.get('n'),w=q.get('w');const N=n?n.split('_').map(x=>x.replace(/[\s、,，_-]/g,'').slice(0,8)).filter(Boolean).slice(0,8):[];if(N.length&&!w&&new Set(N).size===N.length&&people.join()===TRIP.people.join()){people=N;put('people',N)}if(N.length&&w){incoming={N,w:{}};w.split('-').forEach(x=>{const[i,m]=x.split('.');if(by[i])incoming.w[i]=N.filter((_,k)=>parseInt(m,36)>>k&1)})}}
+{const q=new URLSearchParams(location.search),n=q.get('n'),w=q.get('w');const N=n?upN(n.split('_').map(x=>x.replace(/[\s、,，_-]/g,'').slice(0,8)).filter(Boolean).slice(0,8)):[];if(N.length&&!w&&new Set(N).size===N.length&&people.join()===TRIP.people.join()){people=N;put('people',N)}if(N.length&&w){incoming={N,w:{}};w.split('-').forEach(x=>{const[i,m]=x.split('.');if(by[i])incoming.w[i]=N.filter((_,k)=>parseInt(m,36)>>k&1)})}}
 $('#shared').hidden=!incoming;
 /* 標題：自己改的優先，其次是分享連結帶來的 */
 const TT='首爾龍平六日',cleanT=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,20);let title=get('title',TT)||TT;
