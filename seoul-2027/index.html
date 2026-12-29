@@ -92,7 +92,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-heig
 <div class="sub" id="sub"></div>
 <main id="main"><div id="map"><div id="canvas" aria-label="店家地圖"></div><button class="mapbtn" id="big">放大地圖</button></div><div id="view" tabindex="-1"></div></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
-<script src="trip.js?v=20261229e"></script>
+<script src="trip.js?v=20261229f"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const {shops,days,hotel}=TRIP,by=Object.fromEntries(shops.map(s=>[s.id,s])),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -203,10 +203,10 @@ ${card('rule','list-checks','行程原則',ul(['只固定每天的區域，每�
 ${card('go','bus','交通',ul(['在韓國導航用 Kakao 或 NAVER，Google 地圖的步行路線不好用。','<b>6001 巴士去機場</b>：退溪路六街站上車，₩17,000，約 17 分鐘一班，車程抓 2 小時。只收現金或 T-money。','<b>龍平到橫溪鎮上</b>：請飯店櫃台叫計程車，把韓文地址給司機看。回程請店家幫忙叫。']))}
 ${card('yp','utensils','龍平吃飯小抄',ul(['度假村的餐廳大多 20:00 前後打烊，下課後別拖太晚。','宵夜和飲料可以在度假村的 GS25 買。','飯店 1 樓的便利商店 24 小時開，無人時段不賣酒。']))}
 ${card('entry','stamp','入境',tb([['免簽','台灣護照可停留 90 天，K-ETA 免申請到 2027/12/31。'],['電子入境卡',`<b>還沒辦過 SeS 的人都要填，1/26 之後填，免費</b><br>${X('https://www.e-arrivalcard.go.kr','到官網填寫')}。網站維修到 1/6，到時還不能用就填紙本，飛機上或仁川入境區拿。`],['SeS 自動通關','<b>登記一次，用到護照到期</b><br>滿 17 歲可辦，免費，登記指紋和臉部。只能在韓國現場辦，辦好就不用再填入境卡。'],['1/29 怎麼走','下飛機先看哪邊人少。SeS 登記隊伍短就順便辦，隊伍長就走人工通道。'],['沒辦到','2/3 回程可以再辦，留給下次用：第二航廈 2 樓政府服務中心，07:00–18:00。'],['不能帶','<b>肉乾、肉鬆、含豬肉的泡麵</b>，第一次罰 500 萬韓元。']])+'<p class="s">入境當下能不能辦 SeS，各方說法不同，以現場指標為準。2026/12/29 查。</p>')}
-${card('heat','flame','暖暖包、行動電源怎麼帶',tb([['拋棄式暖暖包','<b>放隨身，不要託運</b><br>去程、回程都一樣。'],['充電式暖暖包','<b>不建議帶</b><br>電池拆不下來的，原則上不能上飛機。'],['行動電源','<b>放隨身，每人最多 2 顆</b><br>機上不能用也不能充電，不要放頭頂置物櫃。']])+`<p class="s">暖暖包不夠，到韓國便利商店買「<span lang="ko">핫팩</span>」，1/29 等專車時先補貨。暖暖包的規定來自${X('https://www.funliday.com/posts/2026korea-airport-handwarmer/','旅遊網站')}和${X('https://www.businesstoday.com.tw/article/category/183031/post/202601210068/','媒體報導')}，還沒查到機場或華航的官方公告，出發前再問一次華航。</p>`,'hot')}
+${card('heat','flame','暖暖包、行動電源怎麼帶',tb([['拋棄式暖暖包','<b>放隨身，不要託運</b><br>去程、回程都一樣。'],['充電式暖暖包','<b>不建議帶</b><br>電池拆不下來的，原則上不能上飛機。'],['行動電源','<b>放隨身，每人最多 2 顆</b><br>機上不能用也不能充電，不要放頭頂置物櫃。']])+`<p class="s">暖暖包不夠，到韓國便利商店買「<span lang="ko">핫팩</span>」，1/29 等專車時先到第二航廈的 Olive Young 補貨（機場沒有大創）。2/1 明洞大創有軍用暖暖包，一個約 ₩1,000。暖暖包的規定來自${X('https://www.funliday.com/posts/2026korea-airport-handwarmer/','旅遊網站')}和${X('https://www.businesstoday.com.tw/article/category/183031/post/202601210068/','媒體報導')}，還沒查到機場或華航的官方公告，出發前再問一次華航。</p>`,'hot')}
 ${card('ko','languages','點餐用韓文',tb([['請做不辣一點','<b lang="ko">덜 맵게 해주세요</b>'],['有不辣的嗎？','<b lang="ko">안 매운 메뉴 있어요?</b>'],['請幫我叫計程車','<b lang="ko">택시 불러 주세요</b>']]),'big')}
-${card('tel','phone','緊急電話',tb([['報警','<a href="tel:112">112</a>'],['救護、火警','<a href="tel:119">119</a>'],['外交部急難專線','0800-085-095']]),'big')}
-${card('fee','wallet','費用參考',tb([['機場寄行李','約 ₩4,000／件（舊資料）'],['龍平洗衣加烘衣','約 ₩7,500–8,500／次'],['計程車到橫溪','約 ₩10,000（2017 年的資料）'],['龍平會館里肌','₩59,000／150g'],['6001 機場巴士','₩17,000']]))}
+${card('tel','phone','緊急電話',tb([['報警','<a href="tel:112">112</a>'],['救護、火警','<a href="tel:119">119</a>'],['外交部急難專線','<a href="tel:+886800085095">+886-800-085-095</a><br>從韓國打，會收國際電話費']]),'big')}
+${card('fee','wallet','費用參考',tb([['機場寄行李','約 ₩4,000／件（舊資料）'],['龍平洗衣加烘衣','約 ₩7,500–8,500／次'],['計程車到橫溪','約 ₩10,000（2017 年的資料）'],['龍平會館里肌','₩59,000／150g'],['大創發熱衣','約 ₩5,000（網友貼文換算）'],['大創面膜、暖暖包、熱敷眼罩','各約 ₩1,000（網友貼文換算）'],['6001 機場巴士','₩17,000']]))}
 ${SID?'':card('who','users','同行的人',`<p class="s" style="margin:0">打完就會自動存，名字會出現在「誰想吃」。按右上角「分享給朋友」，朋友打開就會看到同樣的名字和標題。</p><div class="names" style="border:0;padding:6px 0 0">${people.map((p,i)=>`<label>第 ${i+1} 位<input maxlength="8" data-name="${i}" value="${esc(p)}"></label>`).join('')}</div>`)}
 ${card('pack','luggage','行李清單',`<div id="pack">${packHTML()}</div>`,'wide')}
 </div><div class="src"><h2>關於這些資料</h2><p>店家時間、地址來自 Kakao 地圖，2026/12/28 查詢；評語整理自台灣網友的 Dcard、Threads 與部落格。仁川機場的接駁車與寄行李資訊來自旅遊網站，當天以現場為準。龍平的餐廳時間與價格以度假村官網為主，台灣心得很少，改附 Kakao 評分。鎮上的店週日是否公休沒有查到，去之前先確認。農曆年前可能臨時休假，出發前一週再確認。照片來自 Wikimedia Commons，料理照都是示意圖；標「有實拍」的店，點開可以看網友貼文。路線總覽的照片：${RP.map(x=>`${x[0]}，${esc(x[1].by)}（${x[1].lic}）`).join('；')}。地圖：OpenFreeMap、OpenStreetMap。圖示：Lucide。</p></div></div>`}
