@@ -24,9 +24,15 @@ p{min-height:26px;margin:10px 0 0;color:#A33B24}
 const D=/*DATA*/null,KEY='yu-catalog-key',$=i=>document.getElementById(i),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
 async function show(raw){const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);const t=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:u(D.iv)},k,u(D.data)));if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));document.open();document.write(t);document.close()}
 (async()=>{let s;try{s=localStorage.getItem(KEY)}catch(e){}if(s){$('f').style.visibility='hidden';try{await show(u(s))}catch(e){$('f').style.visibility='';try{localStorage.removeItem(KEY)}catch(e){}}}})();
-$('f').onsubmit=async e=>{e.preventDefault();const b=document.querySelector('button');b.disabled=true;$('m').textContent='';let raw;
-try{const p=$('p').value.toLowerCase().replace(/[^a-z0-9]/g,''),m=await S.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);const k=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.salt),iterations:D.n},m,{name:'AES-GCM',length:256},false,['decrypt']);raw=new Uint8Array(await S.decrypt({name:'AES-GCM',iv:u(D.wiv)},k,u(D.wrap)))}catch(e){$('m').textContent='密碼不對，再試一次。';b.disabled=false;return}
-try{localStorage.setItem(KEY,btoa(String.fromCharCode(...raw)))}catch(e){}show(raw)};
+const API='https://script.google.com/macros/s/AKfycbx_iARq0eE6Pd2B7O78Df3pjRqkygORn623cFDKe5CQnGULJeM6I1KALTctvKPSEutNjw/exec';
+/* 密碼放在 Yu 私人的旅程總表，由後台核對。D.wrap 是舊的鎖，切換完成後就不會再有 */
+async function cloud(pw){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'unlock',pw}),redirect:'follow',credentials:'omit'}),j=await r.json();if(!j.ok)throw Error(j.error||'NO_LOCK');if(!j.key)throw Error('NO_LOCK');return u(j.key)}
+async function old(pw){const p=pw.toLowerCase().replace(/[^a-z0-9]/g,''),m=await S.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);const k=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.salt),iterations:D.n},m,{name:'AES-GCM',length:256},false,['decrypt']);return new Uint8Array(await S.decrypt({name:'AES-GCM',iv:u(D.wiv)},k,u(D.wrap)))}
+$('f').onsubmit=async e=>{e.preventDefault();const b=document.querySelector('button'),pw=$('p').value;b.disabled=true;b.textContent='核對中，要等幾秒…';$('m').textContent='';let raw,err='';
+try{raw=await cloud(pw)}catch(x){err=x.message}
+if(!raw&&D.wrap)try{raw=await old(pw)}catch(x){}
+if(!raw){$('m').textContent=/^[\u4e00-\u9fff]/.test(err)?err+'。':D.wrap?'密碼不對，再試一次。':err==='NO_LOCK'?'總表裡還沒設密碼。':'連不上後台，等一下再試。';b.disabled=false;b.textContent='打開';return}
+try{localStorage.setItem(KEY,btoa(String.fromCharCode(...raw)))}catch(x){}show(raw).catch(()=>{$('m').textContent='後台的金鑰和這一頁對不起來，跟 Claude 說。';b.disabled=false;b.textContent='打開'})};
 </script>
 </body>
 </html>

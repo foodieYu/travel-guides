@@ -13,6 +13,9 @@
  *     action=setPin     第一次設定密碼
  *     action=list       列出所有旅程
  *     action=create     建立新旅程
+ *   總目錄的鎖（用 POST，密碼不會出現在網址裡）
+ *     action=unlock     核對「旅程總表」裡「密碼」分頁的密碼，對了才給解鎖金鑰
+ *     action=setLock    第一次啟用（要後台密碼）
  */
 const LEGACY_ID = '1V6pm0Qq2RDSsaduO5p4c1hOy9V2_aJjzhmDVqiwUL1Q'; // 香港三日食地圖
 const SHOP_HEADERS = ['編號', '店名', '類型', '區域', '地址', '緯度', '經度', 'Google 地圖連結', '開門', '打烊', '公休日',
@@ -54,6 +57,21 @@ function doGet(e) {
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
+function doPost(e) {
+  let out;
+  try {
+    const p = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    switch (p.action) {
+      case 'unlock': out = unlock_(p.pw); break;
+      case 'setLock': checkPin_(p.pin); out = setLock_(p.key); break;
+      default: throw new Error('不認得的動作');
+    }
+  } catch (err) {
+    out = { ok: false, error: String(err && err.message || err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
 /** 在 Apps Script 編輯器手動執行一次，用來授權並建立旅程總表 */
 function setup() {
   const reg = registry_();
@@ -76,6 +94,47 @@ function checkPin_(pin) {
   const h = props_().getProperty('PIN_HASH');
   if (!h) throw new Error('NO_PIN');
   if (!pin || hash_(pin) !== h) throw new Error('密碼錯誤');
+}
+
+// ---------------- 總目錄的鎖 ----------------
+// 密碼放在「旅程總表」的「密碼」分頁 B2，改那一格就換密碼。總表不要開分享。
+const LOCK_SHEET = '密碼';
+const LOCK_MIN = 6, LOCK_TRIES = 10, LOCK_WAIT = 600; // 至少幾個字、最多錯幾次、鎖幾秒
+function normPw_(v) { return String(v == null ? '' : v).normalize('NFKC').trim().toLowerCase(); }
+function setLock_(key) {
+  if (!/^[A-Za-z0-9+\/]{43}=$/.test(String(key || ''))) throw new Error('金鑰格式不對');
+  const ss = registry_().getParent();
+  let sh = ss.getSheetByName(LOCK_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(LOCK_SHEET, ss.getNumSheets());
+    sh.getRange('A:B').setNumberFormat('@');
+    sh.getRange(1, 1, 3, 2).setValues([
+      ['項目', '內容'],
+      ['總目錄密碼', ''],
+      ['說明', '改 B2 就換密碼，至少 ' + LOCK_MIN + ' 個字，不分大小寫。這份試算表不要開分享。']
+    ]);
+    sh.getRange(1, 1, 1, 2).setFontWeight('bold');
+    sh.setColumnWidth(1, 110); sh.setColumnWidth(2, 420);
+  }
+  props_().setProperty('CATALOG_KEY', String(key));
+  return { ok: true, url: ss.getUrl() + '#gid=' + sh.getSheetId(), ready: normPw_(sh.getRange('B2').getValue()).length >= LOCK_MIN };
+}
+function unlock_(pw) {
+  const key = props_().getProperty('CATALOG_KEY');
+  if (!key) throw new Error('NO_LOCK');
+  const cache = CacheService.getScriptCache();
+  const tries = Number(cache.get('lock-tries') || 0);
+  if (tries >= LOCK_TRIES) throw new Error('錯太多次了，10 分鐘後再試');
+  const sh = registry_().getParent().getSheetByName(LOCK_SHEET);
+  const want = normPw_(sh ? sh.getRange('B2').getValue() : '');
+  if (!want) throw new Error('NO_LOCK');
+  if (want.length < LOCK_MIN) throw new Error('總表裡的密碼太短，至少要 ' + LOCK_MIN + ' 個字');
+  if (normPw_(pw) !== want) {
+    cache.put('lock-tries', String(tries + 1), LOCK_WAIT);
+    throw new Error('密碼不對');
+  }
+  cache.remove('lock-tries');
+  return { ok: true, key: key };
 }
 
 // ---------------- 旅程總表 ----------------

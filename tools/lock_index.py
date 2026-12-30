@@ -19,7 +19,10 @@ if len(sys.argv) > 3:
 K = json.load(open(kf))
 iv = os.urandom(12)
 data = AESGCM(base64.b64decode(K['key'])).encrypt(iv, open(src, 'rb').read(), None)
-pub = json.dumps(dict(n=N, salt=K['salt'], wiv=K['wiv'], wrap=K['wrap'], iv=b(iv), data=b(data)))
+D = dict(iv=b(iv), data=b(data))
+if not K.get('cloud'):  # 金鑰檔有 "cloud": true 時，密碼只由後台核對（旅程總表的「密碼」分頁）
+    D.update(n=N, salt=K['salt'], wiv=K['wiv'], wrap=K['wrap'])
+pub = json.dumps(D)
 here = os.path.dirname(os.path.abspath(__file__))
 page = open(os.path.join(here, 'lock_page.html'), encoding='utf-8').read().replace('/*DATA*/null', pub)
 open(os.path.join(here, '..', 'index.html'), 'w', encoding='utf-8').write(page)
