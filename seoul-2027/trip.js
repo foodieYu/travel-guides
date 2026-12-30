@@ -6,7 +6,7 @@ window.TRIP={
   "ㄊㄆ",
   "軒"
  ],
- "sheet": "",
+ "sheet": "1mW8rmln2whafOCmIuQqzCJuZLylOSkB1YcxWxbL_Kgs",
  "shops": [
   {
    "id": "yukjeon",
