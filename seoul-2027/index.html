@@ -217,7 +217,7 @@ function render(keep){const y=$('#view').scrollTop,ox=$$('.opts').map(o=>o.scrol
   view==='day'?renderDay():view==='food'?renderFood():renderInfo();if(keep){$('#view').scrollTop=y;$$('.opts').forEach((o,i)=>o.scrollLeft=ox[i]||0)}else $('#view').scrollTop=0;if(has){initMap();pins(list)}}
 function route(){const h=location.hash.slice(1),m=h.match(/^day-(\d)$/);if(m&&days[m[1]-1]){view='day';day=+m[1]}else if(h==='food'||h==='info')view=h;else{const t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date()),i=['2027-01-29','2027-01-30','2027-01-31','2027-02-01','2027-02-02','2027-02-03'].indexOf(t);view='day';day=i<0?4:i+1}render()}
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if(takeKey()){fresh=true;photos()}route()});
 async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){prompt('請手動複製',t)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('#dlg'))return $('#dlg').close();if(!b)return;const d=b.dataset;
   if(d.me){me=+d.me;put('me',me);repack()}else if(d.xdel){const k=PK();k.x=k.x.filter(x=>x!==d.xdel);delete k.c[d.xdel];put('packs',packs);repack()}else if(d.j)$('#s-'+d.j).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else if(d.v)go(d.v==='day'?'day-'+day:d.v);else if(d.day)go('day-'+d.day);else if(d.f){fk=d.f;render()}else if(d.open)detail(d.open);else if('close'in d)$('#dlg').close();else if(d.copy)copy(d.copy,'已複製韓文店名和地址');
@@ -232,10 +232,11 @@ $('#share').onclick=()=>{const PK_=get('k','')?'#k='+get('k',''):'';const L=shop
   const T=L.map(s=>s.zh.replace('※','')+'：'+W(s.id).join('、')).join('\n'),u=SID?base+PK_:base+'?n='+encodeURIComponent(people.join('_'))+(title!==TT?'&t='+encodeURIComponent(title):'')+(L.length?'&w=':'')+L.map(s=>s.id+'.'+people.reduce((a,p,k)=>a|(W(s.id).includes(p)?1<<k:0),0).toString(36)).join('-')+PK_;if(navigator.share)navigator.share({title,text:T,url:u}).catch(()=>{});else copy(T+'\n'+u,'已複製，可以貼給朋友')};
 addEventListener('focus',pull);setInterval(()=>document.hidden||pull(),60000);
 /* 手冊裡的照片：加密存放，拿到專屬連結（#k=）的人才看得到 */
-const KM=location.hash.match(/k=([\w-]{43})/);if(KM){put('k',KM[1]);history.replaceState(null,'',location.pathname+location.search+(location.hash.match(/^#(day-\d|food|info)/)||[''])[0])}
+function takeKey(){const m=location.hash.match(/k=([\w-]{43})/);if(!m)return false;put('k',m[1]);history.replaceState(null,'',location.pathname+location.search+(location.hash.match(/^#(day-\d|food|info)/)||[''])[0]);return true}
+let fresh=takeKey();
 async function photos(){const k=get('k','');if(!k)return;try{const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);let n=0;
   await Promise.all(TRIP.priv.map(async id=>{try{const b=new Uint8Array(await(await fetch('img/p/'+id+'.bin')).arrayBuffer()),u=URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))],{type:'image/jpeg'})),o=by[id]||days[id.slice(3)-1];o.file=u;o.by='';o.cap=o.pcap||'手冊裡的照片，只有拿到專屬連結的人看得到';n++}catch(e){}}));
-  if(n)render(true)}catch(e){}}
+  if(n){render(true);if(fresh)toast('手冊照片打開了，共 '+n+' 張')}else if(fresh)toast('照片打不開，請確認連結有複製完整');fresh=false}catch(e){if(fresh)toast('照片打不開，請確認連結有複製完整');fresh=false}}
 showTitle();nameURL();route();pull();photos();
 </script>
 </body>
