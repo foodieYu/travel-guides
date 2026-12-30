@@ -92,7 +92,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-heig
 <div class="sub" id="sub"></div>
 <main id="main"><div id="map"><div id="canvas" aria-label="店家地圖"></div><button class="mapbtn" id="big">放大地圖</button></div><div id="view" tabindex="-1"></div></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
-<script src="trip.js?v=20261230r"></script>
+<script src="trip.js?v=20261230s"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const {shops,days,hotel}=TRIP,by=Object.fromEntries(shops.map(s=>[s.id,s])),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -157,7 +157,7 @@ function pins(list){if(!map)return;marks.forEach(m=>m.remove());marks=[];const a
 /* 每日行程 */
 function optCard(id,one,top){const s=by[id],n=W(id).length;return`<article class="opt${n?' on':''}${one?' one':''}" style="--c:var(--${s.k})"><button class="b" data-open="${id}">${pic(s,500)}${s.post?'<span class="real">有實拍</span>':''}${n?`<span class="badge${top?' top':''}">${top?'最多人想'+vb(id):n+' 人想'+vb(id)}</span>`:''}<span class="tx"><b>${esc(s.zh)}</b><i>${esc(s.eat)}</i>${rate(s)}<span>${esc(s.why)}</span></span></button>${who(id)}</article>`}
 function slotHTML(o){const c=o.map(i=>W(i).length),m=Math.max(...c),t=o.length>1&&m>1&&c.filter(x=>x===m).length===1?c.indexOf(m):-1;return o.map((i,k)=>optCard(i,o.length===1,k===t)).join('')}
-function renderDay(){const d=days[day-1];$('#view').innerHTML=`<div class="in"><div class="dh"><p>${d.date}（${d.w}）</p><h2>${esc(d.title)}</h2></div>${d.img?`<figure><img src="${esc(img(d,900))}" alt="${esc(d.cap)}"><figcaption>${esc(d.cap)}，攝影：${esc(d.by)}（${d.lic}）</figcaption></figure>`:''}
+function renderDay(){const d=days[day-1];$('#view').innerHTML=`<div class="in"><div class="dh"><p>${d.date}（${d.w}）</p><h2>${esc(d.title)}</h2></div>${d.img||d.file?`<figure><img src="${esc(img(d,900))}" alt="${esc(d.cap)}"><figcaption>${esc(d.cap)}${d.by?`，攝影：${esc(d.by)}（${d.lic}）`:''}</figcaption></figure>`:''}
 ${d.steps.map(s=>`<section class="step"><time>${esc(s.t)}</time><div><h3>${esc(s.title)}</h3>${s.note?`<p class="n">${esc(s.note)}</p>`:''}</div>${s.opts?`<div class="opts">${slotHTML(s.opts)}</div>`:''}</section>`).join('')}
 <p class="rain"><b>天氣不好時：</b>${esc(d.rain)}</p></div>`;}
 const dayShops=()=>[...new Set(days[day-1].steps.flatMap(s=>s.opts||[]))].map(i=>by[i]);
@@ -228,10 +228,15 @@ const typed=e=>{const i=e.target.dataset&&e.target.dataset.name;if(i!==undefined
 $('#big').onclick=()=>{const b=document.body.classList.toggle('big');$('#big').textContent=b?'縮小地圖':'放大地圖';setTimeout(()=>map&&map.resize(),280)};
 $('#keep').onclick=()=>{const add=incoming.N.filter(p=>!people.includes(p));if(!SID&&add.length){const def=people.filter(p=>TRIP.people.includes(p)&&!Object.values(wants).some(l=>l.includes(p)));add.forEach(p=>{const k=people.indexOf(def.shift());k>=0?people[k]=p:people.push(p)});put('people',people)}
   for(const i in incoming.w){const n=people.filter(p=>W(i).includes(p)||incoming.w[i].includes(p));if(n.length!==W(i).length){wants[i]=n;push(i)}}put('wants',wants);incoming=null;$('#shared').hidden=true;history.replaceState(null,'',location.pathname+location.hash);nameURL();render(true);toast('已加進大家的勾選')};
-$('#share').onclick=()=>{const L=shops.filter(s=>pickedAny(s.id));const named=people.join()!==TRIP.people.join()||title!==TT;if(!L.length&&!named)return toast('先在店家卡片勾誰想吃');const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://foodieyu.github.io/travel-guides/seoul-2027/';
-  const T=L.map(s=>s.zh.replace('※','')+'：'+W(s.id).join('、')).join('\n'),u=SID?base:base+'?n='+encodeURIComponent(people.join('_'))+(title!==TT?'&t='+encodeURIComponent(title):'')+(L.length?'&w=':'')+L.map(s=>s.id+'.'+people.reduce((a,p,k)=>a|(W(s.id).includes(p)?1<<k:0),0).toString(36)).join('-');if(navigator.share)navigator.share({title,text:T,url:u}).catch(()=>{});else copy(T+'\n'+u,'已複製，可以貼給朋友')};
+$('#share').onclick=()=>{const PK_=get('k','')?'#k='+get('k',''):'';const L=shops.filter(s=>pickedAny(s.id));const named=people.join()!==TRIP.people.join()||title!==TT;if(!L.length&&!named)return toast('先在店家卡片勾誰想吃');const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://foodieyu.github.io/travel-guides/seoul-2027/';
+  const T=L.map(s=>s.zh.replace('※','')+'：'+W(s.id).join('、')).join('\n'),u=SID?base+PK_:base+'?n='+encodeURIComponent(people.join('_'))+(title!==TT?'&t='+encodeURIComponent(title):'')+(L.length?'&w=':'')+L.map(s=>s.id+'.'+people.reduce((a,p,k)=>a|(W(s.id).includes(p)?1<<k:0),0).toString(36)).join('-')+PK_;if(navigator.share)navigator.share({title,text:T,url:u}).catch(()=>{});else copy(T+'\n'+u,'已複製，可以貼給朋友')};
 addEventListener('focus',pull);setInterval(()=>document.hidden||pull(),60000);
-showTitle();nameURL();route();pull();
+/* 手冊裡的照片：加密存放，拿到專屬連結（#k=）的人才看得到 */
+const KM=location.hash.match(/k=([\w-]{43})/);if(KM){put('k',KM[1]);history.replaceState(null,'',location.pathname+location.search+(location.hash.match(/^#(day-\d|food|info)/)||[''])[0])}
+async function photos(){const k=get('k','');if(!k)return;try{const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);let n=0;
+  await Promise.all(TRIP.priv.map(async id=>{try{const b=new Uint8Array(await(await fetch('img/p/'+id+'.bin')).arrayBuffer()),u=URL.createObjectURL(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))],{type:'image/jpeg'})),o=by[id]||days[id.slice(3)-1];o.file=u;o.by='';o.cap=o.pcap||'手冊裡的照片，只有拿到專屬連結的人看得到';n++}catch(e){}}));
+  if(n)render(true)}catch(e){}}
+showTitle();nameURL();route();pull();photos();
 </script>
 </body>
 </html>

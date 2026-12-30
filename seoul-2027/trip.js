@@ -2814,7 +2814,8 @@ window.TRIP={
      "note": "飯店 1 樓的 GS25 便利商店 24 小時開，最不怕太晚；無人時段不賣酒。想吃熱的，Efes 開到 23:00。上車前買的飯捲也可以留到這時候吃。"
     }
    ],
-   "rain": "13:30 還沒出關、下大雪或太累，就不要去 INSPIRE，留在第二航廈吃飯，到 B1 的 SPA at HOME 泡熱水。上車前買好水和點心。"
+   "rain": "13:30 還沒出關、下大雪或太累，就不要去 INSPIRE，留在第二航廈吃飯，到 B1 的 SPA at HOME 泡熱水。上車前買好水和點心。",
+   "pcap": "仁川機場第二航廈"
   },
   {
    "n": 2,
@@ -2878,7 +2879,8 @@ window.TRIP={
      "note": "兩家都在鎮上，炸雞開到 23:00，甜點到 21:00。"
     }
    ],
-   "rain": "課程會依天氣和學習進度，由教練調整。"
+   "rain": "課程會依天氣和學習進度，由教練調整。",
+   "pcap": "發旺山纜車"
   },
   {
    "n": 3,
@@ -3176,5 +3178,26 @@ window.TRIP={
  "hotel": {
   "lat": 37.564222,
   "lng": 127.002141
- }
+ },
+ "priv": [
+  "abebe",
+  "aurora",
+  "brick",
+  "brick2",
+  "cheonil",
+  "day1",
+  "day2",
+  "deokjang",
+  "hanwoo",
+  "jinok",
+  "kkwa",
+  "memil",
+  "myeon",
+  "onion",
+  "paau",
+  "sambuja",
+  "sumi",
+  "yonghoe",
+  "yukjeon"
+ ]
 };
