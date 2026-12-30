@@ -824,12 +824,10 @@ window.TRIP={
    "lat": 37.570791,
    "lng": 126.979647,
    "kid": "1844221731",
-   "img": "Hodugwaja.jpg",
-   "by": "parkyang1021",
-   "lic": "CC BY 2.0 KR",
-   "cap": "料理示意圖（非店家實拍）",
+   "cap": "手繪示意圖（非店家實拍）",
    "post": "https://www.threads.com/@uuueating/post/DdCSkLUkkVZ",
-   "pn": ""
+   "pn": "",
+   "file": "img/bokhodu.jpg"
   },
   {
    "id": "camel",
@@ -1060,10 +1058,8 @@ window.TRIP={
    "th": "",
    "lat": 37.468252,
    "lng": 126.434296,
-   "img": "Korean.noodle-Kalguksu-01.jpg",
-   "by": "jslander",
-   "lic": "CC BY 2.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/hwang.jpg"
   },
   {
    "id": "sodam",
@@ -1160,10 +1156,8 @@ window.TRIP={
    "th": "",
    "lat": 37.468161,
    "lng": 126.433343,
-   "img": "Gimbap 8.jpg",
-   "by": "Jordi Sanchez",
-   "lic": "CC BY-SA 2.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/byeol.jpg"
   },
   {
    "id": "ourbox",
@@ -1308,7 +1302,9 @@ window.TRIP={
    "kid": "462424246",
    "th": "",
    "lat": 37.465421,
-   "lng": 126.387733
+   "lng": 126.387733,
+   "file": "img/horizon.jpg",
+   "cap": "手繪示意圖（非店家實拍）"
   },
   {
    "id": "garden",
@@ -1403,11 +1399,9 @@ window.TRIP={
    "th": "",
    "lat": 37.466886,
    "lng": 126.387251,
-   "img": "Pork loin cutlet set meal of Katsuya.jpg",
-   "by": "毒島みるく",
-   "lic": "CC0",
-   "cap": "料理示意圖（非店家實拍）",
-   "web": "https://www.inspireresorts.com/sites/default/files/2026-10/260906%20Oasis_A1%20%EB%A9%94%EB%89%B4.pdf"
+   "cap": "手繪示意圖（非店家實拍）",
+   "web": "https://www.inspireresorts.com/sites/default/files/2026-10/260906%20Oasis_A1%20%EB%A9%94%EB%89%B4.pdf",
+   "file": "img/tonton.jpg"
   },
   {
    "id": "hongmi",
@@ -1544,10 +1538,7 @@ window.TRIP={
    "th": "",
    "lat": 37.644969,
    "lng": 128.683348,
-   "img": "Jokbal korea.jpg",
-   "by": "LR0725",
-   "lic": "CC BY-SA 4.0",
-   "cap": "料理示意圖（非店家實拍）",
+   "cap": "手繪示意圖（非店家實拍）",
    "tel": "033-330-7531",
    "web": "https://www.yongpyong.co.kr/mobile/kor/convenience/refection/tower.do",
    "menu": [
@@ -1571,7 +1562,8 @@ window.TRIP={
      "쟁반 막국수",
      "2–3 人份 ₩22,000"
     ]
-   ]
+   ],
+   "file": "img/haban.jpg"
   },
   {
    "id": "jadam",
@@ -1668,10 +1660,8 @@ window.TRIP={
    "th": "",
    "lat": 37.6449,
    "lng": 128.682258,
-   "img": "Korean soup-Galbitang-01.jpg",
-   "by": "stu_spivack",
-   "lic": "CC BY-SA 2.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/sundae.jpg"
   },
   {
    "id": "gs25",
@@ -1739,10 +1729,8 @@ window.TRIP={
    "th": "",
    "lat": 37.644386,
    "lng": 128.679256,
-   "img": "L.A. galbi.jpg",
-   "by": "Alpha",
-   "lic": "CC BY-SA 2.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/hansik.jpg"
   },
   {
    "id": "hakoya",
@@ -1764,10 +1752,8 @@ window.TRIP={
    "th": "",
    "lat": 37.644379,
    "lng": 128.679766,
-   "img": "Tonkotsu Ramen - Goemon Ramen Bar 2023-06-06.jpg",
-   "by": "Andy Li",
-   "lic": "CC0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/hakoya.jpg"
   },
   {
    "id": "kisoya",
@@ -1789,10 +1775,8 @@ window.TRIP={
    "th": "",
    "lat": 37.644371,
    "lng": 128.680275,
-   "img": "Cheese-dongaseu.jpg",
-   "by": "Jungyeon Min",
-   "lic": "CC0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/kisoya.jpg"
   },
   {
    "id": "lon",
@@ -1839,10 +1823,8 @@ window.TRIP={
    "th": "",
    "lat": 37.643973,
    "lng": 128.679756,
-   "img": "Bulgogi burger.jpg",
-   "by": "Alan Chan",
-   "lic": "CC BY-SA 2.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/nobrand.jpg"
   },
   {
    "id": "snack",
@@ -2011,7 +1993,9 @@ window.TRIP={
    "kid": "",
    "th": "",
    "lat": 37.645747,
-   "lng": 128.681074
+   "lng": 128.681074,
+   "file": "img/mona.jpg",
+   "cap": "手繪示意圖（非店家實拍）"
   },
   {
    "id": "yudali",
@@ -2033,10 +2017,8 @@ window.TRIP={
    "th": "",
    "lat": 37.642976,
    "lng": 128.677062,
-   "img": "Hongsi (Ripening persimmon of korea) 20201104 003.jpg",
-   "by": "Mobius6",
-   "lic": "CC BY-SA 4.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/yudali.jpg"
   },
   {
    "id": "coffeebay",
@@ -2078,7 +2060,9 @@ window.TRIP={
    "kid": "302386100",
    "th": "",
    "lat": 37.643561,
-   "lng": 128.680257
+   "lng": 128.680257,
+   "file": "img/mstable.jpg",
+   "cap": "手繪示意圖（非店家實拍）"
   },
   {
    "id": "yeongae",
@@ -2221,10 +2205,8 @@ window.TRIP={
    "th": "https://www.threads.com/@trinity_golfer/post/DAr4EWXS91J",
    "lat": 37.672994,
    "lng": 128.708158,
-   "img": "Iksan City 48 Korean Style Fried chicken.jpg",
-   "by": "KOREA.NET",
-   "lic": "CC BY-SA 2.0",
-   "cap": "料理示意圖（非店家實拍）"
+   "cap": "手繪示意圖（非店家實拍）",
+   "file": "img/tongdak.jpg"
   },
   {
    "id": "hanwoo",
@@ -2508,7 +2490,9 @@ window.TRIP={
    "kid": "1888755784",
    "th": "",
    "lat": 37.672737,
-   "lng": 128.709213
+   "lng": 128.709213,
+   "file": "img/darak.jpg",
+   "cap": "手繪示意圖（非店家實拍）"
   },
   {
    "id": "sumi",
