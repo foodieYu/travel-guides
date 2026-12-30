@@ -651,6 +651,46 @@ window.TRIP={
    "kid": "1872567121"
   },
   {
+   "id": "mstd",
+   "zh": "Musinsa Standard 聖水店",
+   "ko": "무신사 스탠다드 성수",
+   "eat": "LOWVIBE Muted Seoul 衣物香水、基本款衣服",
+   "why": "網友說這瓶衣物香水可以除臭，味道很溫柔，能維持一整天，吃完烤肉剛好用得到。",
+   "know": "Muted Seoul（뮤티드서울 섬유향수）100ml，品牌官網賣 ₩22,000。貼文說這間店有，但我沒查到庫存，找不到就去隔壁的 Musinsa Beauty。100ml 液體建議放託運。有的網站寫開到 22:00，抓 21:00 比較保險。",
+   "h": "11:00-21:00",
+   "addr": "연무장길 83 1-2층",
+   "src": "地圖位置是照地址估的，就在 ACQUA SANTA 隔壁",
+   "lat": 37.5416,
+   "lng": 127.0585,
+   "web": "https://www.musinsa.com/brand/lowvibe",
+   "webn": "LOWVIBE 品牌頁",
+   "k": "gift",
+   "off": [],
+   "area": "聖水",
+   "ig": "",
+   "kid": ""
+  },
+  {
+   "id": "mbeauty",
+   "zh": "Musinsa Beauty 聖水店",
+   "ko": "무신사 뷰티 성수",
+   "eat": "香水、保養、彩妝",
+   "why": "2026 年 11 月才開的兩層樓美妝店，光香水就有 500 多種，就在 Musinsa Standard 隔壁，可以一起逛。",
+   "know": "沒查到有沒有賣 LOWVIBE，到現場找 1 樓的香水區。人多的話，買到就走。",
+   "h": "10:00-22:00",
+   "addr": "연무장길 87 1-2층",
+   "src": "地圖位置是照地址估的",
+   "lat": 37.54145,
+   "lng": 127.0588,
+   "web": "https://www.musinsa.com/offline/151",
+   "webn": "官方店家頁",
+   "k": "gift",
+   "off": [],
+   "area": "聖水",
+   "ig": "",
+   "kid": ""
+  },
+  {
    "id": "beton",
    "k": "sweet",
    "zh": "BETON 鹽可頌",
@@ -3071,6 +3111,15 @@ window.TRIP={
       "thousand"
      ],
      "note": "這天的重點。兩家分著吃也可以。"
+    },
+    {
+     "t": "約 15:50",
+     "title": "逛 Musinsa，買衣物香水",
+     "opts": [
+      "mstd",
+      "mbeauty"
+     ],
+     "note": "兩間連在一起，就在 ACQUA SANTA 隔壁，抓 25 分鐘。"
     },
     {
      "t": "16:15",
