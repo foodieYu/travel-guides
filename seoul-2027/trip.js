@@ -826,7 +826,7 @@ window.TRIP={
   {
    "id": "gobang",
    "k": "meal",
-   "zh": "庫房菜※",
+   "zh": "古房齋※",
    "ko": "고방채 동여의도본점",
    "eat": "韓定食、海鮮",
    "why": "不想吃醬蟹時的選擇，菜色多，可以多吃點蔬菜和蛋白質。",
@@ -1821,7 +1821,7 @@ window.TRIP={
   {
    "id": "lon",
    "k": "meal",
-   "zh": "Lon Food China",
+   "zh": "Lawnfood China",
    "ko": "론푸드차이나",
    "eat": "韓牛炸醬麵、水果糖醋肉",
    "why": "韓牛炸醬麵 ₩11,500，是雪場旁最便宜的熱食之一。水果糖醋肉 ₩26,000 可以大家分。",
@@ -2985,7 +2985,8 @@ window.TRIP={
      "note": "明天早餐後就要出發回首爾。"
     }
    ],
-   "rain": "課程會依天氣和學習進度，由教練調整。鎮上的店週日是否公休沒有查到，要下山先請櫃台打電話確認。"
+   "rain": "課程會依天氣和學習進度，由教練調整。鎮上的店週日是否公休沒有查到，要下山先請櫃台打電話確認。",
+   "pcap": "龍平雪場"
   },
   {
    "n": 4,
@@ -3062,7 +3063,8 @@ window.TRIP={
      "note": "麵首爾在狎鷗亭，要先訂位，建議訂 19:30，傍晚容易塞車，早點出發。豬腳在明洞，鴨肉和韓牛在飯店附近。"
     }
    ],
-   "rain": "下雪就少走市場，直接到明洞，咖啡廳、大創和 Olive Young 都在室內。"
+   "rain": "下雪就少走市場，直接到明洞，咖啡廳、大創和 Olive Young 都在室內。",
+   "pcap": "廣藏市場"
   },
   {
    "n": 5,
@@ -3151,7 +3153,8 @@ window.TRIP={
      "note": "暫定吃烤黨，17:00 左右先去登記候位。排太久就換後面幾家。"
     }
    ],
-   "rain": "聖水的店很集中，下雪就縮短散步，在咖啡廳坐久一點。"
+   "rain": "聖水的店很集中，下雪就縮短散步，在咖啡廳坐久一點。",
+   "pcap": "下過雪的聖水"
   },
   {
    "n": 6,
@@ -3221,7 +3224,8 @@ window.TRIP={
      "note": "華航 CI163，22:15 到桃園。"
     }
    ],
-   "rain": "這天幾乎都在室內，下雪影響最小。下大雪就早點去機場。"
+   "rain": "這天幾乎都在室內，下雪影響最小。下大雪就早點去機場。",
+   "pcap": "汝矣島"
   }
  ],
  "hotel": {
@@ -3230,22 +3234,62 @@ window.TRIP={
  },
  "priv": [
   "abebe",
+  "acqua",
+  "artist",
   "aurora",
+  "baek",
+  "beton",
+  "bongsun",
   "brick",
   "brick2",
+  "byeol",
+  "camel",
   "cheonil",
+  "darak",
   "day1",
   "day2",
+  "day3",
+  "day4",
+  "day5",
+  "day6",
+  "deepin",
   "deokjang",
+  "deung",
+  "gamja",
+  "gobang",
+  "gwon",
+  "haban",
+  "hakoya",
+  "hanjs",
+  "hansik",
   "hanwoo",
+  "horizon",
+  "hwahae",
+  "jayeon",
   "jinok",
+  "jokbal",
+  "kisoya",
+  "kkupdang",
   "kkwa",
+  "layered",
+  "lon",
+  "mdfood",
   "memil",
   "myeon",
+  "newmix",
+  "nobrand",
   "onion",
   "paau",
+  "russian",
   "sambuja",
+  "sodam",
   "sumi",
+  "sundae",
+  "tenne",
+  "thousand",
+  "tongdak",
+  "tonton",
+  "wall",
   "yonghoe",
   "yukjeon"
  ]
